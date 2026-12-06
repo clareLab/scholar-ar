@@ -262,6 +262,8 @@ Share of T1 Count by country and year on a logarithmic axis, one line per countr
 
 The site is a static page that reads Parquet files [@r18] from a static store with HTTP Range requests, fetching the parts of a file it needs. Each site build reads one release, named by the first 16 hexadecimal digits of a SHA-256 digest over the pipeline's code, its configuration and the identities of its inputs.
 
+The site is rebuilt every quarter from the latest OpenAlex snapshot. Official releases are published every year on 1 January at 00:00 UTC, the first on 1 January 2027, and the quarterly rebuilds between them are previews.
+
 A release holds the hierarchy, the names and countries of institutions and venues, each venue's score per year and three files per view. The first gives each venue's tier and mass per year and child. The other two hold running totals of Count and Authors in millionths from {{years.0|raw}} to each year, per institution and child and for Count also per tier. A selection from $y_0$ to $y_1$ reads the totals for $y_1$ and $y_0 - 1$ and subtracts, two row groups per checked tier and two for Authors. The view's aggregates load at once, because the ranking and the fit of Excess need every institution.
 
 The bundles hold one row per paper. A listing whose checkbox differs from its tier's changes Count by one venue's papers in some years, so the site loads that venue's bundle for those years, recomputes the integers $n(p, i, c)$ and adds or subtracts them. The product $k_c(p)\, w(p, i)$ stays below $2^{53}$, so the browser's double precision and the pipeline reach the same quotient and the same rounding. Expanding an institution loads its bundle for the selected years.

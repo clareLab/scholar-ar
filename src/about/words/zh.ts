@@ -11,7 +11,7 @@ export const zh: Words = {
 	references: "参考文献",
 	copy: "复制",
 	copied: "已复制",
-	release: (r) => `版本 ${r}`,
+	release: (r) => `版本 ${r}（预览版）`,
 	date: (d) => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`,
 	font: '"TeX Gyre Termes", "Times New Roman", Times, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif',
 	sep: "，",

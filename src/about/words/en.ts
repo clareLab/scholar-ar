@@ -12,7 +12,7 @@ export const en = {
 	references: "References",
 	copy: "Copy",
 	copied: "Copied",
-	release: (r: string) => `Release ${r}`,
+	release: (r: string) => `Release ${r} (preview)`,
 	date: (d: Date) =>
 		d.toLocaleDateString("en-GB", {
 			day: "numeric",
